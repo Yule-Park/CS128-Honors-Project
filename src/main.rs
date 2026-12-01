@@ -19,7 +19,7 @@ enum Commands {
     Help,
 }
 
-pub fn submit(problem_id: u32, file: PathBuf) -> std::io::Result<(), Box<dyn Error>> {
+pub fn submit(problem_id: u32, file: PathBuf) -> Result<(), Box<dyn Error>>  {
     println!("Problem ID: {}", problem_id);
     println!("File: {}", file.display());
 
@@ -37,7 +37,7 @@ pub fn submit(problem_id: u32, file: PathBuf) -> std::io::Result<(), Box<dyn Err
     println!("File contents:\n{}", file_str);
 
     Ok(())
-}
+
 }
 
 pub fn help() {
@@ -46,8 +46,8 @@ pub fn help() {
     println!(" help - Shows list of commands");
 }
 
-fn main() -> std::io::Result<()> {
-    fn main() -> Result<(), Box<dyn Error>> {
+
+fn main() -> Result<(), Box<dyn Error>> {
     let cli = Cli::parse();
 
     match cli.command {
@@ -63,5 +63,4 @@ fn main() -> std::io::Result<()> {
     }
 
     Ok(())
-}
 }
