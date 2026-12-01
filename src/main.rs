@@ -1,5 +1,6 @@
 use std::path::PathBuf;
 use clap::{Parser, Subcommand};
+mod validator;
 
 #[derive(Parser)]
 #[command(version, about, disable_help_subcommand = true)]
@@ -17,6 +18,8 @@ enum Commands {
 }
 
 fn main() {
+    let language = validator::Language::Cpp;
+    println!("{:?}", language); 
     let cli = Cli::parse();
     match cli.command {
         Commands::Submit { problem_id, file } => {
@@ -29,4 +32,5 @@ fn main() {
             println!(" help - Shows list of commands");
         }
     }
+    
 }
