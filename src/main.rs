@@ -16,17 +16,29 @@ enum Commands {
     Help,
 }
 
-fn main() {
+pub fn submit(problem_id: u32, file: PathBuf) -> std::io::Result<()>{
+    println!("Problem ID: {}", problem_id);
+    println!("File: {}", file.display());
+    let file_str = std::fs::read_to_string(file)?;
+    println!("File contents:\n{}", file_str);
+    Ok(())
+}
+
+pub fn help() {
+    println!("List of commands:");
+    println!(" submit <problem_id> <file> - Submit solution for a problem");
+    println!(" help - Shows list of commands");
+}
+
+fn main() -> std::io::Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Commands::Submit { problem_id, file } => {
-            println!("Problem ID: {}", problem_id);
-            println!("File: {}", file.display());
+            submit(problem_id,file)?;
         }
         Commands::Help  => {
-            println!("List of commands:");
-            println!(" submit <problem_id> <file> - Submit solution for a problem");
-            println!(" help - Shows list of commands");
+            help();
         }
     }
+    Ok(())
 }
